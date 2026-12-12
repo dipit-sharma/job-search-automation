@@ -35,3 +35,7 @@ create policy "Authenticated users can read jobs"
 
 -- Do not add an anon SELECT policy. The service role key is only used by the
 -- scheduled GitHub Actions process and must never be exposed to the browser.
+
+GRANT SELECT, INSERT, UPDATE
+ON TABLE public.jobs
+TO service_role;

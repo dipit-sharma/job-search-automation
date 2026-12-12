@@ -52,7 +52,27 @@ export async function fetchRemotive(): Promise<RawJob[]> {
 }
 
 export async function fetchRemoteOK(): Promise<RawJob[]> {
-  const data = await getJson("https://remoteok.com/api");
+  const data = await getJson("https://remoteok.com/api?tags=front end");
+  return (Array.isArray(data) ? data : []).filter((j: any) => j.id && j.position).map((j: any) => {
+    const location = String(j.location ?? j.location_text ?? "Not stated");
+    return {
+      source: "remoteok",
+      external_id: String(j.id),
+      title: String(j.position ?? ""),
+      company: String(j.company ?? "Unknown company"),
+      location_text: location,
+      eligibility: eligibilityFrom(location),
+      employment_type: String(j.job_type ?? "Not stated"),
+      salary_text: [j.salary_min, j.salary_max].filter(Boolean).join(" - ") || "Not disclosed",
+      posted_at: j.date ?? null,
+      url: String(j.url ?? (j.slug ? `https://remoteok.com/remote-jobs/${j.slug}` : "")),
+      description_text: cleanHtml(j.description ?? "")
+    };
+  }).filter((j: RawJob) => j.url && j.title && j.posted_at && Date.parse(j.posted_at) >= cutoff());
+}
+
+export async function fetchRemoteOKFullStack(): Promise<RawJob[]> {
+  const data = await getJson("https://remoteok.com/api?tags=full-stack");
   return (Array.isArray(data) ? data : []).filter((j: any) => j.id && j.position).map((j: any) => {
     const location = String(j.location ?? j.location_text ?? "Not stated");
     return {
@@ -72,7 +92,7 @@ export async function fetchRemoteOK(): Promise<RawJob[]> {
 }
 
 export async function fetchAllJobs(): Promise<RawJob[]> {
-  const settled = await Promise.allSettled([fetchRemotive(), fetchRemoteOK()]);
+  const settled = await Promise.allSettled([fetchRemotive(), fetchRemoteOK(), fetchRemoteOKFullStack()]);
   const jobs: RawJob[] = [];
   for (const result of settled) {
     if (result.status === "fulfilled") jobs.push(...result.value);

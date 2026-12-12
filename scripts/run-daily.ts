@@ -1,7 +1,6 @@
 import { fetchAllJobs } from "../lib/sources";
 import { scoreJob } from "../lib/matcher";
 import { createAdminClient } from "../lib/supabase-admin";
-import { sendDigest } from "../lib/email";
 import type { Job, RawJob } from "../lib/types";
 
 async function main() {

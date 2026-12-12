@@ -29,7 +29,15 @@ export async function scoreJob(job: RawJob): Promise<Pick<Job,
       "If the job explicitly excludes India, recommend skip regardless of technical fit.",
       "If India eligibility is unknown, do not recommend apply; use review.",
       "A high score does not override location eligibility.",
-      "Do not infer salary when not disclosed."
+      "Do not infer salary when not disclosed.",
+      "The Applicant is a front-end developer with 3 years of experience with Mobile and Web Frontend",
+      "The applicant is well versed with Typescript, Javascript, React JS, React Native, React Js and Next JS",
+      "He has worked on web vitals improvement",
+      "He is good with system design, he has worked with companies like MakeMyTrip, Zee5 and Games24x7",
+      "Knows state management tools like Redux, Zustand, React Query",
+      "The candidate also know backend architectures and eligible for full-stack roles, he is well versde with Nodes JS",
+      "He has worked on server-side and client-sid erendering.",
+      "The applicant is looking for a remote job worlwide, the candidate is from India"
     ].join(" "),
     input: JSON.stringify({ candidate: candidateProfile, job }),
     text: {

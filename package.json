@@ -5,7 +5,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "jobs:run": "tsx scripts/run-daily.ts",
+    "jobs:run": "node --env-file=.env --import tsx scripts/run-daily.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
